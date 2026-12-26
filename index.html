@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2027 자동차세·취등록세 감가 계산기 (무료) | 땅끝 청년어부 생존 노트</title>
+  <meta name="description" content="2027년 기준 자동차세(배기량별 cc당 세액·차령 3년부터 매년 5% 최대 50% 경감·전기차 정액 10만 원·연납 공제)와 신차·중고차·전기차·경차 취득세(7%·4%·5%·감면 한도)를 무료로 계산해 보세요. 가입 없음, 입력값은 기기 밖으로 나가지 않습니다. 기준일 2026.12.26.">
+  <meta name="keywords" content="2027 자동차세 계산기, 자동차세 계산기, 취득세 계산기, 취등록세 감가 계산, 중고차 취등록세 계산, 연식별 자동차세 감가, 자동차세 연납 할인, 자동차세 차령 경감, 전기차 취득세 감면, 경차 취득세, 2027 전기차 취득세">
+  <meta name="author" content="땅끝 청년어부 생존 노트">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#5B89A8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="google-site-verification" content="kb_CVOMa66ema-GkOToR-Ciz2wQFFdPAmvzMIcVq6nU" />
+  <meta name="naver-site-verification" content="fb4e1505477d609ffa5b69dad438318be124cac1" />
+
+  <!-- Open Graph / 공유 카드 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="땅끝 청년어부 생존 노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 자동차세·취등록세 감가 계산기 (무료)">
+  <meta property="og:description" content="배기량·최초 등록 연월만 넣으면 2027년 자동차세(차령 경감·연납 할인)와 신차·중고차·전기차·경차 취득세를 3초 만에 계산.">
+  <meta property="og:url" content="https://a01049912497-crypto.github.io/car-tax-calc/">
+  <link rel="canonical" href="https://a01049912497-crypto.github.io/car-tax-calc/">
+  <!-- og:image는 1200×630 커버 이미지(og-cover.png)를 올린 뒤 절대 주소를 넣으세요. 현재는 이미지 파일 없음. -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 자동차세·취등록세 감가 계산기">
+  <meta name="twitter:description" content="2027년 기준 자동차세·취득세를 무료로 계산해 보세요.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B89A8'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 자동차세·취등록세 감가 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "모던 웹 브라우저",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "2027년 기준 비영업용 승용차 자동차세(차령 경감·연납 공제)와 신차·중고차·전기차·경차 취득세를 계산하는 무료 웹 계산기.",
+    "creator": { "@type": "Organization", "name": "땅끝 청년어부 생존 노트", "url": "https://blog.naver.com/vinza99" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">
+      <span class="brand-badge" aria-hidden="true">🌊</span>
+      <span class="brand-text">
+        <span class="brand-name">땅끝 청년어부 생존 노트</span>
+        <span class="brand-sub">자동차세·취등록세 감가 계산기</span>
+      </span>
+    </a>
+    <a class="topnav-link" href="https://a01049912497-crypto.github.io/benefit-calc-2027/" target="_blank" rel="noopener noreferrer">정부지원금 계산기 ↗</a>
+  </header>
+
+  <main class="app" id="app">
+    <section class="hero" aria-label="소개">
+      <p class="hero-kicker">2027년 기준 · 무료 · 가입 없음</p>
+      <h1>자동차세·취등록세<br>감가 계산기</h1>
+      <p class="hero-desc">차령 경감 · 연납 할인 · 전기차·경차 감면</p>
+      <p class="hero-trust">입력한 숫자는 어디에도 저장·전송되지 않고 내 브라우저 안에서만 계산돼요.</p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="계산기 종류">
+      <button type="button" class="tab is-active" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="true" tabindex="0" data-tab="tax">
+        <span class="tab-icon" aria-hidden="true">🚗</span>
+        <span class="tab-label">자동차세</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-acquisition" aria-controls="panel-acquisition" aria-selected="false" tabindex="-1" data-tab="acquisition">
+        <span class="tab-icon" aria-hidden="true">🧾</span>
+        <span class="tab-label">취득세</span>
+      </button>
+    </nav>
+
+    <!-- ============================================================
+         패널 1. 자동차세 (지방세법 제127조·제128조·제151조)
+         ============================================================ -->
+    <section class="panel is-active" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax">
+      <div class="calc-grid">
+
+        <article class="card input-card">
+          <h2 class="card-title">내 차 조건 넣기</h2>
+
+          <div class="field">
+            <p class="field-label" id="tax-ev-label">자동차 종류</p>
+            <div class="seg" role="group" aria-labelledby="tax-ev-label">
+              <button type="button" class="seg-btn is-active" data-tax-ev="0">가솔린·디젤 승용</button>
+              <button type="button" class="seg-btn" data-tax-ev="1">전기차 (정액 10만 원)</button>
+            </div>
+            <p class="hint">비영업용 승용차 기준. 전기차는 배기량 없이 연 10만 원 정액이에요.</p>
+          </div>
+
+          <div class="field" id="tax-cc-field">
+            <div class="field-head">
+              <label for="tax-cc">배기량</label>
+              <span class="value-box"><input type="text" id="tax-cc-num" inputmode="numeric" autocomplete="off" value="2,000" aria-label="배기량 직접 입력"><span>cc</span></span>
+            </div>
+            <input type="range" id="tax-cc" min="600" max="6000" step="10" value="2000" aria-label="배기량 슬라이더">
+            <div class="chips" role="group" aria-label="배기량 빠른 선택">
+              <button type="button" class="chip" data-tax-cc="1000">1,000cc</button>
+              <button type="button" class="chip" data-tax-cc="1600">1,600cc</button>
+              <button type="button" class="chip is-active" data-tax-cc="2000">2,000cc</button>
+              <button type="button" class="chip" data-tax-cc="2500">2,500cc</button>
+              <button type="button" class="chip" data-tax-cc="3000">3,000cc</button>
+            </div>
+            <p class="hint" id="tax-cc-hint" data-default="1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원 (cc당 연세액)">1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원 (cc당 연세액)</p>
+          </div>
+
+          <div class="field" id="tax-reg-field">
+            <div class="field-head">
+              <span class="field-label" id="tax-reg-label">최초 등록 연도·월</span>
+              <output id="tax-age-out" for="tax-reg-year tax-reg-month">차령 6년</output>
+            </div>
+            <div class="select-row">
+              <select id="tax-reg-year" class="select" aria-label="최초 등록 연도"></select>
+              <select id="tax-reg-month" class="select" aria-label="최초 등록 월"></select>
+            </div>
+            <p class="hint">차령기산일 기준이에요(제작연도에 등록한 차는 최초 신규등록일, 아니면 제작연도 말일). 7~12월 등록 차는 상·하반기 차령이 1년 달라요.</p>
+          </div>
+
+          <div class="field">
+            <p class="field-label" id="tax-prepay-label">언제 낼 건가요? (연납)</p>
+            <div class="seg seg-5" role="group" aria-labelledby="tax-prepay-label">
+              <button type="button" class="seg-btn is-active" data-tax-prepay="none">안 함</button>
+              <button type="button" class="seg-btn" data-tax-prepay="jan">1월</button>
+              <button type="button" class="seg-btn" data-tax-prepay="mar">3월</button>
+              <button type="button" class="seg-btn" data-tax-prepay="jun">6월</button>
+              <button type="button" class="seg-btn" data-tax-prepay="sep">9월</button>
+            </div>
+            <p class="hint">1·3·6·9월 16일~말기에 미리 내면 남은 기간만큼 이자율 5%로 깎아요. 안 하면 6월·12월에 나눠 내요.</p>
+          </div>
+        </article>
+
+        <article class="card result-card" aria-live="polite">
+          <p class="result-std" id="tax-std">2027년 과세분 · 지방세법 제127조·제128조·제151조 · 지방교육세 30% 포함</p>
+          <p class="result-label">2027년 자동차세 (지방교육세 포함) <span class="pill" id="tax-pill">차령 6년 · 20% 경감</span></p>
+          <p class="result-big" id="tax-total">416,000원</p>
+          <p class="result-sub" id="tax-total-words">약 42만 원 · 자동차세 320,000원 + 지방교육세 96,000원</p>
+
+          <dl class="breakdown">
+            <div class="bd-row">
+              <dt><span class="bd-title">배기량 기준 연세액</span><span class="muted" id="tax-base-detail">2,000cc × 200원 (비영업용 승용)</span></dt>
+              <dd id="tax-base">400,000원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title">차령 경감 적용 자동차세</span><span class="muted" id="tax-reduce-detail">차령 6년 · 20% 경감 (−80,000원)</span></dt>
+              <dd id="tax-reduce">320,000원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title">지방교육세</span><span class="muted" id="tax-edu-detail">자동차세의 30% (지방세법 제151조 제1항 제7호)</span></dt>
+              <dd id="tax-edu">96,000원</dd>
+            </div>
+            <div class="bd-row" id="tax-deduct-row" hidden>
+              <dt><span class="bd-title">연납 공제</span><span class="muted" id="tax-deduct-detail">1월 연납 · 이자율 5%</span></dt>
+              <dd id="tax-deduct">−0원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title" id="tax-term1-title">1기분 (6월 16~30일)</span><span class="muted" id="tax-term1-detail">자동차세 160,000원 + 지방교육세 48,000원</span></dt>
+              <dd id="tax-term1">208,000원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title" id="tax-term2-title">2기분 (12월 16~31일)</span><span class="muted" id="tax-term2-detail">자동차세 160,000원 + 지방교육세 48,000원</span></dt>
+              <dd id="tax-term2">208,000원</dd>
+            </div>
+            <div class="bd-row total">
+              <dt><span class="bd-title">연간 합계</span><span class="muted" id="tax-summary">분납 기준 (자동차세 + 지방교육세)</span></dt>
+              <dd id="tax-total2">416,000원</dd>
+            </div>
+          </dl>
+
+          <p class="verdict" id="tax-verdict">차령 6년 — 20% 경감 적용돼요. 차령 12년부터는 50%가 최대예요.</p>
+
+          <div class="compare" id="tax-prepay-compare" aria-label="연납 시기별 비교"></div>
+
+          <details class="monthly-details">
+            <summary id="tax-year-summary">연도별 자동차세 감가 예상표 보기</summary>
+            <div class="table-wrap">
+              <table class="monthly-table year-table">
+                <thead>
+                  <tr><th scope="col">연도</th><th scope="col">차령 · 경감률</th><th scope="col">자동차세</th><th scope="col">지방교육세</th><th scope="col">합계</th></tr>
+                </thead>
+                <tbody id="tax-year-list">
+                  <tr><th scope="row">2027년</th><td>6년 · 20%</td><td>320,000원</td><td>96,000원</td><td>416,000원</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">자동차세 절약·납부 안내 보러 가기 →</a>
+            <p class="cta-caption">땅끝 청년어부 생존 노트</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-ghost" id="tax-copy">📋 결과 복사하기</button>
+            <button type="button" class="btn btn-ghost" id="tax-share">📤 공유하기</button>
+          </div>
+
+          <div class="guide-slot" aria-label="참고 안내">
+            <p class="guide-title">참고 안내</p>
+            <ul class="guide-list">
+              <li>자동차세 납부는 <strong>위택스(wetax.go.kr)</strong>·서울 ETAX·관할 지자체에서 해요. 1기분 6월 16~30일, 2기분 12월 16~31일이 납기예요.</li>
+              <li>연납은 정해진 기간에만 신고할 수 있고, 지나면 못 해요. 연납 신고도 위택스에서 할 수 있어요.</li>
+              <li>지자체 조례로 세율을 표준세율의 50%까지 올릴 수 있어요(지방세법 제127조 제3항). 조례 가감은 반영하지 않았어요.</li>
+            </ul>
+            <!-- 제휴 배너 자리 (비활성): 다이렉트 자동차보험 비교·중고차 시세 조회 제휴가 승인되면 이 주석 아래에 배너를 넣으세요.
+            <div class="partner-banner">…</div>
+            -->
+          </div>
+
+          <!-- 광고 슬롯 (비활성): 애드센스 승인 후 주석을 풀고 data-ad-client·data-ad-slot 값을 넣으세요.
+          <div class="ad-slot" aria-label="광고">
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          -->
+        </article>
+
+        <article class="card notes-card">
+          <h3>꼭 알아두세요</h3>
+          <ul class="notes">
+            <li><strong>표준세율 기준이에요.</strong> 비영업용 승용차는 1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원(cc당 연세액). 여기에 지방교육세 30%가 붙어요.</li>
+            <li><strong>차령 경감</strong>은 차령 3년 5%부터 매년 5%p씩 올라 차령 12년에 50%가 되고, 그 뒤로는 12년으로 봐서 50% 고정이에요. 전기차 등 ‘그 밖의 승용자동차’는 경감 대상이 아니에요.</li>
+            <li><strong>차령은 등록일이 아니라 차령기산일</strong>로 세요. 제작연도에 등록한 차는 최초 신규등록일, 제작연도에 등록하지 않은 차는 제작연도 말일이 기산일이고, 7~12월 기산 차는 상반기와 하반기 차령이 1년 차이 나요.</li>
+            <li><strong>2027년 연납 공제율</strong> — 1월(1.16~31, 1/31이 일요일이라 2/1까지) 연세액 × 334/365 × 5% ≈ 4.575% · 3월 ≈ 3.767% · 6월 제2기분 세액 × 5%(연 2.5%) · 9월 제2기분 세액 × 92/184 × 5%(연 1.25%). 이자율 5%는 지방세법 시행령 제125조 제6항이에요.</li>
+            <li><strong>연세액 10만 원 이하</strong>(전기차, 1,000cc 이하 경차 등)는 6월에 1년분이 일괄 고지되고 제2기분 세액의 5%가 공제돼요. 그래서 9월 연납 대상이 아니에요.</li>
+            <li><strong>전기차</strong>는 ‘그 밖의 승용자동차’로 연 100,000원 정액 + 지방교육세 30% = 130,000원이에요. 차령 경감은 없어요.</li>
+            <li>세액은 10원 미만 절사로 계산해서 관할 지자체 고지서와 ±10원 정도 다를 수 있어요. 실제 금액은 고지서가 우선이에요.</li>
+            <li>영업용 승용차, 승합·화물차, 조례 감면(장애인·다자녀 등)은 이 계산에 들어 있지 않아요.</li>
+          </ul>
+
+          <details class="source">
+            <summary>계산식과 기준·출처 보기</summary>
+            <div class="source-body">
+              <p><strong>배기량 기준 연세액</strong> = 배기량(cc) × cc당 세액 (지방세법 제127조 제1항 제1호)<br>
+              <strong>기분세액</strong> = A/2 − (A/2 × 5/100)(n − 2) (차령 n, 2 ≤ n ≤ 12), 연세액 = 2개 기분 합 (같은 조 제2호)<br>
+              <strong>지방교육세</strong> = 납부할 자동차세액 × 30% (같은 법 제151조 제1항 제7호)<br>
+              <strong>연납 공제</strong> = 연세액 × 남은 일수/365 × 5% (1·3월), 제2기분 세액 × 5% (6월), 제2기분 세액 × 92/184 × 5% (9월) (같은 법 제128조 제3항 · 시행령 제125조 제6항)<br>
+              <strong>연세액 10만 원 이하</strong> = 6월 일괄 부과, 제2기분 세액 × 5% 공제 (같은 법 제128조 제4항)</p>
+              <ul class="source-links">
+                <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261116&amp;joNo=012700000%5E012800000%5E012900000%5E015100000&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=4" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 지방세법 제127조·제128조·제151조 (법률 제21308호, 2025-12-31 개정)</a></li>
+                <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000382465" target="_blank" rel="noopener noreferrer">지방세법 시행령 제122조 (차령 계산, 시행 2026-12-03)</a></li>
+                <li><a href="https://xn--vh3bo6gfti.xn--3e0b707e/guide/cartax-prepay" target="_blank" rel="noopener noreferrer">지방세.한국 — 자동차세 연납 신고 기간과 공제 계산 (2026-11-24, 2027년 신고분)</a></li>
+                <li><a href="https://moneyinfo.co.kr/car-tax-annual-payment/" target="_blank" rel="noopener noreferrer">MoneyInfo — 2027년 1월 연납 4.58% 계산 (2026-12-14)</a></li>
+                <li><a href="https://obyeollab.com/cartax/electric/" target="_blank" rel="noopener noreferrer">전기차 자동차세 13만 원·6월 고지 126,750원 해설 (2026-11-03, 법령 재확인 2026-12-23)</a></li>
+                <li><a href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">위택스 — 지방세 조회·납부·연납 신고</a></li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         패널 2. 취득세 (지방세법 제12조 · 지방세특례제한법 제66조·제67조)
+         ============================================================ -->
+    <section class="panel" id="panel-acquisition" role="tabpanel" aria-labelledby="tab-acquisition" hidden>
+      <div class="calc-grid">
+
+        <article class="card input-card">
+          <h2 class="card-title">차 조건 넣기</h2>
+
+          <div class="field">
+            <p class="field-label" id="acq-purchase-label">신차인가요, 중고차인가요?</p>
+            <div class="seg" role="group" aria-labelledby="acq-purchase-label">
+              <button type="button" class="seg-btn is-active" data-acq-purchase="new">신차</button>
+              <button type="button" class="seg-btn" data-acq-purchase="used">중고차</button>
+            </div>
+            <p class="hint">신차는 표시가에서 부가가치세를 빼고 계산해요. 중고차는 매매금액이 그대로 과세표준이에요(시가표준액보다 적으면 시가표준액).</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="acq-price-range">차량 가격</label>
+              <span class="value-box"><input type="text" id="acq-price-num" inputmode="numeric" autocomplete="off" value="35,000,000" aria-label="차량 가격 직접 입력"><span>원</span></span>
+            </div>
+            <input type="range" id="acq-price-range" min="5000000" max="150000000" step="500000" value="35000000" aria-label="차량 가격 슬라이더">
+            <div class="chips" role="group" aria-label="가격 빠른 선택">
+              <button type="button" class="chip" data-acq-price="25000000">2,500만</button>
+              <button type="button" class="chip is-active" data-acq-price="35000000">3,500만</button>
+              <button type="button" class="chip" data-acq-price="50000000">5,000만</button>
+              <button type="button" class="chip" data-acq-price="70000000">7,000만</button>
+            </div>
+            <label class="check"><input type="checkbox" id="acq-vat" checked><span>표시 금액에 부가가치세가 포함돼 있어요 (÷ 1.1)</span></label>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="acq-type">차종</label>
+            <select id="acq-type" class="select">
+              <option value="passenger" selected>비영업용 승용차 — 7%</option>
+              <option value="compact">경차(경형 승용차) — 4% + 감면</option>
+              <option value="vanTruck">비영업용 승합·화물차 — 5%</option>
+              <option value="business">영업용 자동차 — 4%</option>
+            </select>
+            <p class="hint" id="acq-type-note">가솔린·디젤·하이브리드 승용 (감면 없음)</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="acq-power">동력원</label>
+            <select id="acq-power" class="select">
+              <option value="ice" selected>가솔린·디젤·하이브리드 (감면 없음)</option>
+              <option value="electric">전기차</option>
+              <option value="hydrogen">수소전기차</option>
+            </select>
+            <p class="hint" id="acq-power-note">하이브리드 취득세 감면(40만 원)은 2024년 12월 31일 취득분으로 끝났어요.</p>
+
+            <div class="sub-field" id="acq-elec-field" hidden>
+              <p class="field-label" id="acq-elec-label">전기차 감면 기준 (2027년)</p>
+              <div class="seg" role="group" aria-labelledby="acq-elec-label">
+                <button type="button" class="seg-btn is-active" data-acq-elec="y2027Amended">개정안 · 90만 원</button>
+                <button type="button" class="seg-btn" data-acq-elec="y2027Sunset">일몰 · 0원</button>
+              </div>
+              <p class="hint">2027년 한도를 90만 원으로 낮추는 개정안이 2026-12-21 행안위·법사위를 통과해 12월 29일 본회의 표결만 남았어요. 무산되면 2027년 1월 1일부터 감면이 0원이에요.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card result-card" aria-live="polite">
+          <p class="result-std" id="acq-std">2027년 기준 · 지방세법 제12조 · 표준세율 · 10원 미만 절사</p>
+          <p class="result-label">낼 취득세 <span class="pill" id="acq-pill" data-kind="none">감면 없음</span></p>
+          <p class="result-big" id="acq-total">2,227,270원</p>
+          <p class="result-sub" id="acq-total-words">약 223만 원 · 과세표준 31,818,182원 × 7%</p>
+
+          <dl class="breakdown">
+            <div class="bd-row">
+              <dt><span class="bd-title">차량 가격</span><span class="muted" id="acq-price-detail">부가세 포함 금액</span></dt>
+              <dd id="acq-price">35,000,000원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title">취득세 과세표준</span><span class="muted" id="acq-base-detail">부가가치세 3,181,818원 제외 (÷ 1.1)</span></dt>
+              <dd id="acq-base">31,818,182원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title">세율</span><span class="muted" id="acq-rate-detail">비영업용 승용차 (지방세법 제12조 제1항 제2호)</span></dt>
+              <dd id="acq-rate">7%</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title">산출세액</span><span class="muted">10원 미만 절사</span></dt>
+              <dd id="acq-computed">2,227,270원</dd>
+            </div>
+            <div class="bd-row" id="acq-reduce-row" hidden>
+              <dt><span class="bd-title">감면</span><span class="muted" id="acq-reduce-detail">적용할 감면이 없어요</span></dt>
+              <dd id="acq-reduce">−0원</dd>
+            </div>
+            <div class="bd-row">
+              <dt><span class="bd-title">지방교육세·농어촌특별세</span><span class="muted">자동차 취득세는 과세 대상이 아니에요</span></dt>
+              <dd>0원</dd>
+            </div>
+            <div class="bd-row total">
+              <dt><span class="bd-title">낼 취득세</span><span class="muted" id="acq-summary">감면 없음</span></dt>
+              <dd id="acq-total2">2,227,270원</dd>
+            </div>
+          </dl>
+
+          <p class="verdict" id="acq-verdict">비영업용 승용차는 7%예요. 취득세는 계약일이 아니라 사실상 취득한 때(잔금 지급·소유권 이전)를 기준으로 매겨요.</p>
+
+          <div class="compare" id="acq-compare" aria-label="전기차 감면 기준별 비교" hidden></div>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">취득세 신고·감면 조건 보러 가기 →</a>
+            <p class="cta-caption">땅끝 청년어부 생존 노트</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-ghost" id="acq-copy">📋 결과 복사하기</button>
+            <button type="button" class="btn btn-ghost" id="acq-share">📤 공유하기</button>
+          </div>
+
+          <div class="guide-slot" aria-label="참고 안내">
+            <p class="guide-title">참고 안내</p>
+            <ul class="guide-list">
+              <li>취득세는 <strong>취득일부터 60일 이내</strong>에 신고·납부해요(상속은 6개월). 등록 전에 취득세를 내야 등록이 돼요.</li>
+              <li><strong>지역개발채권 매입·할인, 번호판 발급 수수료, 대행 수수료, 인지대</strong> 등 부대비용은 지자체·시기·차종에 따라 달라 이 계산에 넣지 않았어요.</li>
+              <li>표준세율 기준이에요. 지자체 조례로 세율을 100분의 50 범위에서 가감할 수 있고(지방세법 제14조), 다자녀·장애인 감면 등은 따로 확인하세요.</li>
+            </ul>
+            <!-- 제휴 배너 자리 (비활성): 다이렉트 자동차보험 비교·중고차 시세 조회 제휴가 승인되면 이 주석 아래에 배너를 넣으세요.
+            <div class="partner-banner">…</div>
+            -->
+          </div>
+
+          <!-- 광고 슬롯 (비활성): 애드센스 승인 후 주석을 풀고 data-ad-client·data-ad-slot 값을 넣으세요.
+          <div class="ad-slot" aria-label="광고">
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          -->
+        </article>
+
+        <article class="card notes-card">
+          <h3>꼭 알아두세요</h3>
+          <ul class="notes">
+            <li><strong>취득세율</strong> — 비영업용 승용차 7%, 경차 4%, 비영업용 승합·화물차 5%, 영업용 4% (지방세법 제12조 제1항 제2호). 자동차 취득세에는 지방교육세·농어촌특별세가 붙지 않아요.</li>
+            <li><strong>경차 감면</strong> — 세율 4%에 더해 산출세액 75만 원까지 감면(75만 원 이하면 면제). 기한은 <strong>2027년 12월 31일</strong>까지예요. 취득일부터 1년 안에 영업용으로 쓰면 감면세액이 추징돼요. 경형 기준은 배기량 1,000cc 미만 + 길이 3.6m·너비 1.6m·높이 2.0m 이하(전기차는 크기만)예요.</li>
+            <li><strong>전기차 감면은 2026년 12월 31일 일몰 조항</strong>이에요. 2026-12-21 행안위·법사위를 통과한 대안은 2027년 90만 원, 2028~2029년 70만 원으로 줄여 2029-12-31까지 연장하는 내용이에요. <strong>12월 29일 본회의 표결 예정</strong>이라 2026-12-26 기준 미확정이에요. 무산되면 2027년 1월 1일 취득분부터 0원이 돼요.</li>
+            <li><strong>수소전기차</strong>는 2027년 12월 31일까지 140만 원 한도로 감면돼요. 하이브리드 취득세 감면(40만 원)은 2024년 12월 31일 취득분으로 끝났어요.</li>
+            <li>경차와 전기차처럼 감면이 겹치면 <strong>큰 것 하나만</strong> 적용돼요(지방세특례제한법 제180조).</li>
+            <li><strong>과세표준</strong> — 신차는 부가가치세를 뺀 공급가액(표시가 ÷ 1.1). 중고차는 신고한 사실상 취득가격과 시가표준액 중 큰 금액이에요. 과세표준이 50만 원 이하면 취득세가 면세예요.</li>
+            <li>취득세는 계약일이 아니라 <strong>사실상 취득한 때</strong>(잔금 지급·소유권 이전)가 기준이에요. 연말 계약·연초 출고라면 2027년 기준이 적용돼요.</li>
+          </ul>
+
+          <details class="source">
+            <summary>계산식과 기준·출처 보기</summary>
+            <div class="source-body">
+              <p><strong>취득세</strong> = 과세표준 × 세율 − 감면 (산출세액·감면액은 10원 미만 절사)<br>
+              · 과세표준 = 신차는 표시가 − 부가가치세(표시가 ÷ 11), 중고차는 매매금액<br>
+              · 세율: 비영업용 승용 7% · 경차 4% · 비영업용 승합·화물 5% · 영업용 4% (지방세법 제12조 제1항 제2호)<br>
+              · 감면: 경차 75만 원(제67조) · 전기차 2027년 90만 원(제66조 제4항 개정안) · 수소전기차 140만 원(제66조 제5항)<br>
+              · 지방교육세·농어촌특별세: 자동차 취득세는 과세 대상 아님 (지방세법 제150조 제1호, 농어촌특별세법 제4조 제10호의2)</p>
+              <ul class="source-links">
+                <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026456293" target="_blank" rel="noopener noreferrer">국가법령정보센터 — 지방세법 제12조 (부동산 외 취득의 세율, 시행 2026-07-01)</a></li>
+                <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018475201" target="_blank" rel="noopener noreferrer">지방세특례제한법 제66조 (전기·수소·하이브리드차 감면, 시행 2026-06-02)</a></li>
+                <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018475205" target="_blank" rel="noopener noreferrer">지방세특례제한법 제67조 (경형자동차 감면, 2027-12-31까지)</a></li>
+                <li><a href="https://www.newsis.com/view/NISX20261221_0003917353" target="_blank" rel="noopener noreferrer">뉴시스 — 행안위, 지방세특례제한법 대안 의결 (2026-12-21) — 전기차 감면 2027년 90만 원</a></li>
+                <li><a href="https://ieoktoppic.com/local-tax-bills-dec-29-ev-acquisition-tax-2027/" target="_blank" rel="noopener noreferrer">익어토픽 — 전기차 취득세 감면, 12월 29일 표결 (2026-12-25)</a></li>
+                <li><a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getCurrentPagePdf.do?csmfldSeq=675&amp;itrfldNo=1&amp;itritmNo=1&amp;itrrlNo=2" target="_blank" rel="noopener noreferrer">법제처 찾기 쉬운 생활법령 — 자동차 구입 시 세금 (2026-11-15 기준)</a></li>
+                <li><a href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">위택스 — 취득세 신고·납부</a></li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="cross-card" aria-label="함께 보면 좋은 계산기">
+      <div>
+        <p class="cross-kicker">1탄 계산기 · 무료</p>
+        <p class="cross-title">2027 정부지원금 계산기</p>
+        <p class="cross-desc">실업급여(구직급여) · 육아휴직 급여 · 청년미래적금 정부기여금까지 3초 만에 계산해요.</p>
+      </div>
+      <a class="cross-link" href="https://a01049912497-crypto.github.io/benefit-calc-2027/" target="_blank" rel="noopener noreferrer">열어 보기 →</a>
+    </section>
+
+    <section class="cross-card" aria-label="함께 보면 좋은 계산기">
+      <div>
+        <p class="cross-kicker">3탄 계산기 · 무료</p>
+        <p class="cross-title">결혼식 축의금·답례품 정산기</p>
+        <p class="cross-desc">봉투 이름·금액만 누르면 합계·측별·관계별·식대 차액까지. 카톡 요약 복사·엑셀 저장·은행 캡처 인식.</p>
+      </div>
+      <a class="cross-link" href="https://a01049912497-crypto.github.io/wedding-gift-calc/" target="_blank" rel="noopener noreferrer">열어 보기 →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="disclaimer">참고용 모의 계산 결과이며, 실제 세액은 관할 지방자치단체의 고지서와 위택스 신고 결과로 확정됩니다.</p>
+    <nav class="official-links" aria-label="공식 사이트">
+      <a href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">위택스</a>
+      <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>
+      <a href="https://www.mois.go.kr" target="_blank" rel="noopener noreferrer">행정안전부</a>
+      <a href="https://www.ecar.go.kr" target="_blank" rel="noopener noreferrer">자동차민원 대국민포털</a>
+      <a href="https://a01049912497-crypto.github.io/" target="_blank" rel="noopener noreferrer">무료 계산기 모음</a>
+      <a href="https://a01049912497-crypto.github.io/benefit-calc-2027/" target="_blank" rel="noopener noreferrer">2027 정부지원금 계산기</a>
+      <a href="https://a01049912497-crypto.github.io/wedding-gift-calc/" target="_blank" rel="noopener noreferrer">결혼식 축의금·답례품 정산기</a>
+      <a href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">땅끝 청년어부 생존 노트</a>
+    </nav>
+    <p class="footer-meta">기준일 2026. 12. 26 · 땅끝 청년어부 생존 노트 무료 계산기 · <a href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">블로그</a></p>
+  </footer>
+
+  <div class="mini-bar" id="minibar">
+    <div class="mini-info">
+      <span class="mini-label" id="minibar-label">2027년 자동차세 총액</span>
+      <strong class="mini-total" id="minibar-total">416,000원</strong>
+    </div>
+    <button type="button" class="mini-go" id="minibar-go">결과 보기</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">이 계산기는 자바스크립트가 켜져 있어야 계산됩니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
