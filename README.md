@@ -3,7 +3,7 @@
 땅끝 청년어부 생존 노트(`https://blog.naver.com/vinza99`)의 무료 웹 계산기 **2탄**.
 1탄(`web-tools/benefit-calc-2027/`, https://a01049912497-crypto.github.io/benefit-calc-2027/)과 같은
 순수 HTML/CSS/JS 정적 파일 3개 + 테스트 2개 구조로, **서버비 0원(GitHub Pages)** 배포를 전제로 한다.
-외부 라이브러리·CDN·추적 스크립트·서버 전송이 전혀 없다(입력값은 브라우저 안에서만 계산).
+입력값은 브라우저 안에서만 계산하고 서버로 보내지 않는다. 외부에서 불러오는 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`) 하나뿐이다.
 
 - 기준 확인일: **2026-12-26**
 - 확인한 공식 자료: 지방세법 제12조·제127조·제128조·제150조·제151조, 지방세법 시행령 제122조·제125조, 지방세특례제한법 제66조·제67조, 농어촌특별세법 제4조, 행정안전부 개편안 보도(2026-12-21 행안위·법사위)
@@ -127,9 +127,9 @@ A = 배기량 × cc당 세액 (또는 전기차 100,000원)
 - 상호 교차 링크: 상단 「정부지원금 계산기 ↗」·중간 교차 카드·푸터 — 1탄 `https://a01049912497-crypto.github.io/benefit-calc-2027/` 로 연결.
 - 「결과 복사하기」「공유하기」: 클립보드 복사(모바일에서는 `navigator.share`, 안 되면 복사).
 - 모바일 390px: 슬라이더+숫자 입력 동기화, 빠른 선택 칩, 하단 고정 「결과 보기」 미니바(결과 카드가 화면에 들어오면 자동으로 숨음).
-- 안내 슬롯: 결과 카드 하단 `.guide-slot`(담백한 「참고 안내」 블록) + 그 안에 주석 처리된 `.partner-banner` 자리 — 다이렉트 자동차보험 비교·중고차 시세 제휴가 승인되면 그 주석만 풀면 된다.
+- 안내 슬롯: 결과 카드 하단 `.guide-slot`(담백한 「참고 안내」 블록) + 그 안에 주석 처리된 제휴 배너 자리 — 다이렉트 자동차보험 비교·중고차 시세 제휴가 승인되면 그 주석만 풀면 된다(쿠팡 다이나믹 배너 `.partner-banner`와는 별개).
 - 광고 슬롯: 각 결과 카드 안에 **주석 처리된** `.ad-slot` + `adsbygoogle` 블록 2곳. 애드센스 승인 후 주석을 풀고 `data-ad-client`·`data-ad-slot`만 채우면 된다(지금은 빈 박스도 보이지 않음).
-- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`휴대용 타이어 공기압 주입기 살펴보기 →`, `https://link.coupang.com/a/jOMiI7FHae`, `target="_blank" rel="sponsored noopener noreferrer"`).
+- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`휴대용 타이어 공기압 주입기 살펴보기 →`, `https://link.coupang.com/a/jOMiI7FHae`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 2개 공용으로 결과 섹션 하단 `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다.
 - SEO: `title`, `description`, `keywords`, `og:*`, `twitter:*`, JSON-LD(`WebApplication`, 무료), 파비콘(SVG data URI).
   - `og:url`·`canonical`은 라이브 주소(`https://a01049912497-crypto.github.io/car-tax-calc/`)로 활성화했다. `og:image`는 1200×630 커버를 올린 뒤 넣는다.
   - Google·Naver 소유권 확인 메타 태그, `robots.txt`, `sitemap.xml`(lastmod 2026-12-26) 포함.
