@@ -129,6 +129,7 @@ A = 배기량 × cc당 세액 (또는 전기차 100,000원)
 - 모바일 390px: 슬라이더+숫자 입력 동기화, 빠른 선택 칩, 하단 고정 「결과 보기」 미니바(결과 카드가 화면에 들어오면 자동으로 숨음).
 - 안내 슬롯: 결과 카드 하단 `.guide-slot`(담백한 「참고 안내」 블록) + 그 안에 주석 처리된 `.partner-banner` 자리 — 다이렉트 자동차보험 비교·중고차 시세 제휴가 승인되면 그 주석만 풀면 된다.
 - 광고 슬롯: 각 결과 카드 안에 **주석 처리된** `.ad-slot` + `adsbygoogle` 블록 2곳. 애드센스 승인 후 주석을 풀고 `data-ad-client`·`data-ad-slot`만 채우면 된다(지금은 빈 박스도 보이지 않음).
+- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`휴대용 타이어 공기압 주입기 살펴보기 →`, `https://link.coupang.com/a/jOMiI7FHae`, `target="_blank" rel="sponsored noopener noreferrer"`).
 - SEO: `title`, `description`, `keywords`, `og:*`, `twitter:*`, JSON-LD(`WebApplication`, 무료), 파비콘(SVG data URI).
   - `og:url`·`canonical`은 라이브 주소(`https://a01049912497-crypto.github.io/car-tax-calc/`)로 활성화했다. `og:image`는 1200×630 커버를 올린 뒤 넣는다.
   - Google·Naver 소유권 확인 메타 태그, `robots.txt`, `sitemap.xml`(lastmod 2026-12-26) 포함.
