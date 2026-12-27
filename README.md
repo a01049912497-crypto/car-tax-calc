@@ -3,7 +3,7 @@
 땅끝 청년어부 생존 노트(`https://blog.naver.com/vinza99`)의 무료 웹 계산기 **2탄**.
 1탄(`web-tools/benefit-calc-2027/`, https://a01049912497-crypto.github.io/benefit-calc-2027/)과 같은
 순수 HTML/CSS/JS 정적 파일 3개 + 테스트 2개 구조로, **서버비 0원(GitHub Pages)** 배포를 전제로 한다.
-입력값은 브라우저 안에서만 계산하고 서버로 보내지 않는다. 외부에서 불러오는 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`) 하나뿐이다.
+입력값은 브라우저 안에서만 계산하고 서버로 보내지 않는다. 외부에서 불러오는 스크립트는 쿠팡 파트너스 다이나믹 배너(`https://ads-partners.coupang.com/g.js`)와 Google 태그(GA4 `G-Y04ZNLBHTT`, `https://www.googletagmanager.com/gtag/js?id=G-Y04ZNLBHTT`) 두 개다. 쿠팡 파트너스 링크 클릭 시 GA4 `partner_click` 이벤트를 보낸다.
 
 - 기준 확인일: **2026-12-26**
 - 확인한 공식 자료: 지방세법 제12조·제127조·제128조·제150조·제151조, 지방세법 시행령 제122조·제125조, 지방세특례제한법 제66조·제67조, 농어촌특별세법 제4조, 행정안전부 개편안 보도(2026-12-21 행안위·법사위)
