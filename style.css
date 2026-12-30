@@ -1382,3 +1382,204 @@ input:disabled { opacity: .55; }
   max-width: 100%;
   border: 0;
 }
+
+/* ---------- SEO 본문 (계산 공식 · 비교표 · FAQ · 공식 출처) ---------- */
+.seo-guide {
+  margin-top: 14px;
+}
+
+.seo-kicker {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--steel);
+}
+
+.seo-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 5.4vw, 24px);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.seo-lead {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #D6E4EF;
+  border-radius: 14px;
+  background: var(--steel-soft);
+  font-size: 13.5px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--steel-deep);
+  word-break: keep-all;
+}
+
+.seo-block {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px dashed #E3EBF2;
+}
+
+.seo-block h3 {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.seo-block p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #3C5163;
+}
+
+.seo-formula {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 14px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FAFCFE;
+}
+
+.seo-formula li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #465C6E;
+}
+
+.seo-formula li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--steel);
+}
+
+.seo-formula strong { color: var(--ink); font-weight: 700; }
+
+.seo-block .seo-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.seo-table {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.seo-table th,
+.seo-table td {
+  padding: 8px 5px;
+  text-align: right;
+  white-space: nowrap;
+  border-top: 1px solid #E7EEF4;
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-table thead th {
+  padding: 8px 5px;
+  background: #F1F6FA;
+  border-top: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.seo-table thead th:first-child,
+.seo-table tbody th,
+.seo-table td:first-child { text-align: left; }
+
+.seo-table tbody th {
+  padding-left: 8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.seo-table td { color: var(--quiet); }
+
+.seo-table td:last-child {
+  padding-right: 8px;
+  font-weight: 800;
+  color: var(--steel-dark);
+}
+
+.seo-table-age td:nth-child(2) { color: var(--muted); }
+
+@media (max-width: 420px) {
+  .seo-table th,
+  .seo-table td { padding: 7px 3px; font-size: 11px; }
+  .seo-table thead th { font-size: 10.5px; }
+  .seo-table tbody th,
+  .seo-table td:last-child { padding-left: 6px; }
+  .seo-table td:last-child { padding-right: 6px; }
+}
+
+.seo-faq { margin: 0; }
+
+.seo-faq dt {
+  margin: 16px 0 5px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.seo-faq dt:first-child { margin-top: 0; }
+
+.seo-faq dt::before {
+  content: "Q. ";
+  color: var(--steel);
+  font-weight: 800;
+}
+
+.seo-faq dd {
+  margin: 0;
+  padding: 0 0 4px 12px;
+  border-left: 2px solid #D6E4EF;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #3C5163;
+}
+
+.seo-links {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.seo-links a { color: var(--steel-dark); text-underline-offset: 2px; }
+.seo-links a:hover { color: var(--steel-deep); }
+
+@media (min-width: 860px) {
+  .seo-block p,
+  .seo-faq dd { font-size: 14px; }
+  .seo-table th,
+  .seo-table td { padding: 9px 8px; font-size: 13px; }
+  .seo-table thead th { font-size: 12px; }
+}
