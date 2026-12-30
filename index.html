@@ -494,17 +494,82 @@
     </section>
 
     <!-- ============================================================
-         SEO 본문 — 계산 공식 · 비교표 · FAQ · 공식 출처 (계산기 아래)
+         SEO 본문 — 3초 요약 · A씨 vs B씨 · 계산 공식 · 비교표 · FAQ · 공식 출처
+         초보자 가독성 최적화: 한 문장 = 한 줄, 큰 숫자 요약, 3열 표(중간 행 접기)
          ============================================================ -->
     <article class="seo-guide card" id="guide" aria-labelledby="seo-guide-title">
       <p class="seo-kicker">2027년 기준 · 공식 자료 확인 2026.12.29</p>
       <h2 class="seo-title" id="seo-guide-title">자동차세·취득세, 이렇게 계산했어요</h2>
       <p class="seo-lead">해남에서 전복을 키우며 자차로 바다를 오가는 28살 청년 어부가, 내 차 세금을 내기 전에 직접 확인하려고 만든 계산기예요.</p>
 
+      <!-- 3초 요약: 큰 숫자 3개 -->
+      <section class="seo-summary" aria-labelledby="seo-summary-title">
+        <h3 class="seo-summary-title" id="seo-summary-title">3초 요약</h3>
+        <ul class="seo-stats">
+          <li class="seo-stat">
+            <span class="seo-stat-tag">2,000cc · 차령 6년</span>
+            <strong class="seo-stat-num">19,050원</strong>
+            <span class="seo-stat-desc">1월에 한 번에 연납하면 아끼는 돈</span>
+          </li>
+          <li class="seo-stat">
+            <span class="seo-stat-tag">전기차 취득세 감면</span>
+            <strong class="seo-stat-num">90만 원</strong>
+            <span class="seo-stat-desc">12월 29일 본회의 통과 · 12월 31일 연내 공포 대기</span>
+          </li>
+          <li class="seo-stat">
+            <span class="seo-stat-tag">전기차 자동차세</span>
+            <strong class="seo-stat-num">130,000원</strong>
+            <span class="seo-stat-desc">1년 내는 세금 · 차령이 오래돼도 그대로</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- A씨 vs B씨 비교 -->
+      <section class="seo-block" aria-labelledby="seo-vs-title">
+        <h3 id="seo-vs-title">A씨 vs B씨, 3초 비교</h3>
+
+        <h4 class="seo-vs-sub">① 자동차세 — 연납 안 함 vs 1월 연납</h4>
+        <div class="seo-vs">
+          <div class="seo-vs-card">
+            <p class="seo-vs-who">A씨 <span>연납 안 함</span></p>
+            <p class="seo-vs-row">6월에 208,000원</p>
+            <p class="seo-vs-row">12월에 208,000원</p>
+            <p class="seo-vs-total">1년 합계 416,000원</p>
+          </div>
+          <div class="seo-vs-card seo-vs-win">
+            <p class="seo-vs-who">B씨 <span>1월 연납</span></p>
+            <p class="seo-vs-row">1월에 한 번에 396,950원</p>
+            <p class="seo-vs-row">6월·12월 낼 세금 없음</p>
+            <p class="seo-vs-total">19,050원 아낌</p>
+          </div>
+        </div>
+        <p class="seo-vs-note">2,000cc · 차령 6년 기준이에요. 1월 연납 공제율이 4.58%로 가장 커요.</p>
+
+        <h4 class="seo-vs-sub">② 취득세 — 가솔린차 vs 전기차 (3,000만 원 신차)</h4>
+        <div class="seo-vs">
+          <div class="seo-vs-card">
+            <p class="seo-vs-who">A씨 <span>가솔린차</span></p>
+            <p class="seo-vs-row">과세표준 27,272,728원 × 7%</p>
+            <p class="seo-vs-total">1,909,090원</p>
+          </div>
+          <div class="seo-vs-card seo-vs-win">
+            <p class="seo-vs-who">B씨 <span>전기차</span></p>
+            <p class="seo-vs-row">1,909,090원 − 감면 90만 원</p>
+            <p class="seo-vs-total">1,009,090원</p>
+          </div>
+        </div>
+        <p class="seo-vs-note">전기차 감면 90만 원은 12월 29일 본회의 통과 · 12월 31일 연내 공포 대기 중이에요. 공포되면 2027년 취득분부터 적용돼요.</p>
+      </section>
+
+      <!-- 계산 공식: 한 문장 = 한 줄 -->
       <section class="seo-block" aria-labelledby="seo-formula-title">
-        <h3 id="seo-formula-title">자동차세 계산 공식</h3>
-        <p>비영업용 승용차 자동차세는 배기량 × cc당 세액(1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원)에 차령 경감과 지방교육세 30%를 더해요(지방세법 제127조·제151조).</p>
+        <h3 id="seo-formula-title">자동차세·취득세 계산 공식</h3>
+        <div class="seo-lines">
+          <p>비영업용 승용차 자동차세는 <strong>배기량 × cc당 세액</strong>으로 시작해요.</p>
+          <p>여기에 차령 경감과 지방교육세 30%를 더하면 1년 세금이에요. (지방세법 제127조·제151조)</p>
+        </div>
         <ul class="seo-formula">
+          <li><strong>cc당 세액</strong> — 1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원</li>
           <li><strong>연세액</strong> = 배기량(cc) × cc당 세액</li>
           <li><strong>차령 경감</strong> = 3년 5%부터 매년 5%p씩, 12년 50%가 상한. 기분세액 = A/2 − (A/2 × 5/100)(n − 2)</li>
           <li><strong>지방교육세</strong> = 자동차세 × 30%</li>
@@ -512,51 +577,78 @@
           <li><strong>전기차 자동차세</strong> = 연 10만 원 정액 + 지방교육세 30% = 130,000원 (차령 경감 없음)</li>
           <li><strong>취득세</strong> = 과세표준 × 세율(승용 7% · 경차 4% · 승합·화물 5% · 영업용 4%) − 감면</li>
         </ul>
-        <p>신차 과세표준은 부가가치세를 뺀 공급가액(표시가 ÷ 1.1), 중고차는 매매금액이에요. 경차는 2027년 12월 31일까지 75만 원 한도로 감면해요. 전기차는 개정안이 2026년 12월 29일 국회 본회의를 통과(재석 231·찬성 231)해 12월 31일 연내 공포를 기다려요. 공포되면 2027년 취득분부터 90만 원(2028~2029년 70만 원), 불발되면 0원이에요.</p>
+        <div class="seo-lines">
+          <p>신차 과세표준은 부가가치세를 뺀 공급가액(표시가 ÷ 1.1)이에요.</p>
+          <p>중고차는 매매금액 그대로에요.</p>
+          <p>경차는 2027년 12월 31일까지 75만 원 한도로 감면해요.</p>
+          <p>전기차는 개정안이 2026년 12월 29일 국회 본회의를 통과(재석 231·찬성 231)했어요.</p>
+          <p>12월 31일 연내 공포를 기다리고 있어요.</p>
+          <p>공포되면 2027년 취득분부터 90만 원, 2028~2029년은 70만 원이에요.</p>
+          <p>불발되면 2027년 1월 1일 취득분부터 0원이에요.</p>
+        </div>
       </section>
 
+      <!-- 표 1: 배기량 4행 × 3열 -->
       <section class="seo-block" aria-labelledby="seo-table1-title">
         <h3 id="seo-table1-title">배기량별 자동차세와 1월 연납 절약액</h3>
         <p class="seo-note">2027년 과세분 · 비영업용 승용 · 차령 6년(20% 경감) · 지방교육세 포함</p>
         <div class="table-wrap">
           <table class="seo-table">
             <thead>
-              <tr><th scope="col">배기량</th><th scope="col">연간 자동차세</th><th scope="col">1월 연납 시</th><th scope="col">1월 연납 절약액</th></tr>
+              <tr><th scope="col">배기량</th><th scope="col">1년 자동차세</th><th scope="col">1월 연납하면</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">1,000cc</th><td>83,200원</td><td>79,390원</td><td>3,810원</td></tr>
-              <tr><th scope="row">1,600cc</th><td>232,960원</td><td>222,300원</td><td>10,660원</td></tr>
-              <tr><th scope="row">2,000cc</th><td>416,000원</td><td>396,950원</td><td>19,050원</td></tr>
-              <tr><th scope="row">2,500cc</th><td>520,000원</td><td>496,190원</td><td>23,810원</td></tr>
+              <tr><th scope="row">1,000cc</th><td>83,200원</td><td>3,810원 절약</td></tr>
+              <tr><th scope="row">1,600cc</th><td>232,960원</td><td>10,660원 절약</td></tr>
+              <tr><th scope="row">2,000cc</th><td>416,000원</td><td>19,050원 절약</td></tr>
+              <tr><th scope="row">2,500cc</th><td>520,000원</td><td>23,810원 절약</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="seo-note">1,000cc는 연세액이 10만 원 이하라 연납하지 않으면 6월 일괄 고지 때 5%(지방교육세 포함 2,080원)가 빠져요. 1월 연납으로 더 아끼는 건 1,730원이에요.</p>
+        <div class="seo-notes">
+          <p class="seo-note">1,000cc는 연세액이 10만 원 이하라 6월 일괄 고지 때 5%(2,080원)가 빠져요.</p>
+          <p class="seo-note">그래서 1월 연납으로 더 아끼는 돈은 1,730원이에요.</p>
+        </div>
       </section>
 
+      <!-- 표 2: 핵심 5구간 × 3열 + 나머지 접기 -->
       <section class="seo-block" aria-labelledby="seo-table2-title">
         <h3 id="seo-table2-title">차령별 경감률</h3>
+        <div class="seo-lines">
+          <p>3년 5%부터 매년 5%p씩 올라요.</p>
+          <p>12년이 넘으면 50%에서 멈춰요.</p>
+        </div>
         <p class="seo-note">2027년 과세분 · 2,000cc · 지방교육세 포함 · 3월 등록 기준</p>
         <div class="table-wrap">
           <table class="seo-table seo-table-age">
             <thead>
-              <tr><th scope="col">차령</th><th scope="col">경감률</th><th scope="col">연간 자동차세</th></tr>
+              <tr><th scope="col">차령</th><th scope="col">경감률</th><th scope="col">1년 자동차세</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">2년 이하</th><td>0%</td><td>520,000원</td></tr>
               <tr><th scope="row">3년</th><td>5%</td><td>494,000원</td></tr>
-              <tr><th scope="row">4년</th><td>10%</td><td>468,000원</td></tr>
-              <tr><th scope="row">5년</th><td>15%</td><td>442,000원</td></tr>
               <tr><th scope="row">6년</th><td>20%</td><td>416,000원</td></tr>
-              <tr><th scope="row">7년</th><td>25%</td><td>390,000원</td></tr>
-              <tr><th scope="row">8년</th><td>30%</td><td>364,000원</td></tr>
               <tr><th scope="row">9년</th><td>35%</td><td>338,000원</td></tr>
-              <tr><th scope="row">10년</th><td>40%</td><td>312,000원</td></tr>
-              <tr><th scope="row">11년</th><td>45%</td><td>286,000원</td></tr>
               <tr><th scope="row">12년 이상</th><td>50%</td><td>260,000원</td></tr>
             </tbody>
           </table>
         </div>
+        <details class="seo-more">
+          <summary>4·5·7·8·10·11년 세금도 보기</summary>
+          <table class="seo-table seo-table-age">
+            <thead>
+              <tr><th scope="col">차령</th><th scope="col">경감률</th><th scope="col">1년 자동차세</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">4년</th><td>10%</td><td>468,000원</td></tr>
+              <tr><th scope="row">5년</th><td>15%</td><td>442,000원</td></tr>
+              <tr><th scope="row">7년</th><td>25%</td><td>390,000원</td></tr>
+              <tr><th scope="row">8년</th><td>30%</td><td>364,000원</td></tr>
+              <tr><th scope="row">10년</th><td>40%</td><td>312,000원</td></tr>
+              <tr><th scope="row">11년</th><td>45%</td><td>286,000원</td></tr>
+            </tbody>
+          </table>
+        </details>
         <p class="seo-note">7~12월 등록 차는 상·하반기 차령이 1년 달라 세액이 조금 다를 수 있어요.</p>
       </section>
 
@@ -564,15 +656,15 @@
         <h3 id="seo-faq-title">자주 묻는 질문</h3>
         <dl class="seo-faq">
           <dt>자동차세 연납은 언제 신청하나요?</dt>
-          <dd>1월 16~31일, 3월 16~31일, 6월 16~30일, 9월 16~30일이에요. 위택스나 지자체에서 신고하면 되고, 2027년 1월은 31일이 일요일이라 2월 1일까지 받아요. 공제율은 1월이 약 4.58%로 가장 커요.</dd>
+          <dd><span class="seo-faq-line">1월 16~31일, 3월 16~31일, 6월 16~30일, 9월 16~30일이에요.</span> <span class="seo-faq-line">위택스나 지자체에서 신고하면 되고, 2027년 1월은 31일이 일요일이라 2월 1일까지 받아요.</span> <span class="seo-faq-line">공제율은 1월이 약 4.58%로 가장 커요.</span></dd>
           <dt>연납한 차를 중간에 팔거나 폐차하면 남은 세금을 돌려받나요?</dt>
-          <dd>받을 수 있어요. 과세기간 중 차를 넘기면 소유 기간만큼 일할계산하고(지방세법 제129조), 미리 낸 세금 중 남은 기간분은 일할계산 신청서와 소유권 변동 증빙을 지자체에 내면 돌려받아요(제130조 제3항). 말소등록도 말소일 기준이에요.</dd>
+          <dd><span class="seo-faq-line">받을 수 있어요.</span> <span class="seo-faq-line">과세기간 중 차를 넘기면 소유 기간만큼 일할계산하고(지방세법 제129조), 미리 낸 세금 중 남은 기간분은 일할계산 신청서와 소유권 변동 증빙을 지자체에 내면 돌려받아요(제130조 제3항).</span> <span class="seo-faq-line">말소등록도 말소일 기준이에요.</span></dd>
           <dt>2027년 전기차 취득세 감면은 확정됐나요?</dt>
-          <dd>아직 공포 전이에요. 개정안이 2026년 12월 29일 본회의를 통과했지만 12월 31일까지 공포돼야 2027년 1월 1일부터 90만 원이 적용돼요. 불발되면 2027년 1월 1일 취득분부터 0원이고요. 연말 계약·연초 출고라면 계산기에서 공포 불발 시 0원도 눌러 비교해 보세요.</dd>
+          <dd><span class="seo-faq-line">아직 공포 전이에요.</span> <span class="seo-faq-line">개정안이 2026년 12월 29일 본회의를 통과했지만 12월 31일까지 공포돼야 2027년 1월 1일부터 90만 원이 적용돼요.</span> <span class="seo-faq-line">불발되면 2027년 1월 1일 취득분부터 0원이고요.</span> <span class="seo-faq-line">연말 계약·연초 출고라면 계산기에서 공포 불발 시 0원도 눌러 비교해 보세요.</span></dd>
           <dt>자동차세는 누가 언제 내나요?</dt>
-          <dd>6월 1일·12월 1일 현재 소유자에게 1기분(1~6월분)·2기분(7~12월분)이 부과되고, 납기는 6월 16~30일, 12월 16~31일이에요. 과세기간 중에 사고팔면 소유 기간만큼 양도인과 양수인이 나눠 내요.</dd>
+          <dd><span class="seo-faq-line">6월 1일·12월 1일 현재 소유자에게 1기분(1~6월분)·2기분(7~12월분)이 부과되고, 납기는 6월 16~30일, 12월 16~31일이에요.</span> <span class="seo-faq-line">과세기간 중에 사고팔면 소유 기간만큼 양도인과 양수인이 나눠 내요.</span></dd>
           <dt>전기차 자동차세도 차령 경감이 되나요?</dt>
-          <dd>전기차는 연 10만 원 정액이라 차령 경감이 없어요. 지방교육세 포함 130,000원이고, 연세액이 10만 원 이하라 6월에 일괄 고지돼요(5% 공제 시 126,750원, 1월 연납 124,040원).</dd>
+          <dd><span class="seo-faq-line">전기차는 연 10만 원 정액이라 차령 경감이 없어요.</span> <span class="seo-faq-line">지방교육세 포함 130,000원이고, 연세액이 10만 원 이하라 6월에 일괄 고지돼요(5% 공제 시 126,750원, 1월 연납 124,040원).</span></dd>
         </dl>
       </section>
 

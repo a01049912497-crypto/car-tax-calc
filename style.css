@@ -1383,9 +1383,9 @@ input:disabled { opacity: .55; }
   border: 0;
 }
 
-/* ---------- SEO 본문 (계산 공식 · 비교표 · FAQ · 공식 출처) ---------- */
+/* ---------- SEO 본문 (초보자 가독성 최적화 — 큰 숫자 요약 · A씨/B씨 비교 · 한 문장 = 한 줄 · 3열 표) ---------- */
 .seo-guide {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .seo-kicker {
@@ -1411,38 +1411,192 @@ input:disabled { opacity: .55; }
   border: 1px solid #D6E4EF;
   border-radius: 14px;
   background: var(--steel-soft);
-  font-size: 13.5px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.6;
   font-weight: 600;
   color: var(--steel-deep);
   word-break: keep-all;
 }
 
+/* 3초 요약 — 큰 숫자 */
+.seo-summary {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #CFE0EE;
+  border-radius: 18px;
+  background: #F4F9FD;
+}
+
+.seo-summary-title {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--steel);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.seo-stats {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seo-stat {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.seo-stat-tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--steel-dark);
+}
+
+.seo-stat-num {
+  display: block;
+  margin-top: 2px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-stat-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .seo-block {
-  margin-top: 22px;
-  padding-top: 20px;
+  margin-top: 30px;
+  padding-top: 26px;
   border-top: 1px dashed #E3EBF2;
 }
 
 .seo-block h3 {
-  margin: 0 0 10px;
-  font-size: 16.5px;
+  margin: 0 0 12px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
 
-.seo-block p {
-  margin: 0 0 10px;
-  font-size: 13.5px;
-  line-height: 1.72;
-  color: #3C5163;
-}
-
-.seo-formula {
+/* 한 문장 = 한 줄 */
+.seo-lines {
   display: grid;
   gap: 7px;
   margin: 0 0 12px;
+}
+
+.seo-block .seo-lines p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #2F4353;
+}
+
+.seo-block .seo-lines p strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* A씨 vs B씨 비교 */
+.seo-vs-sub {
+  margin: 20px 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.seo-block h3 + .seo-vs-sub { margin-top: 0; }
+
+.seo-vs {
+  display: grid;
+  gap: 8px;
+}
+
+.seo-vs-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FAFCFE;
+}
+
+.seo-vs-who {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.seo-vs-who span {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #EAF0F5;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  vertical-align: 1px;
+}
+
+.seo-vs-row {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--quiet);
+}
+
+.seo-vs-total {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-vs-win {
+  border-color: #BFD9C9;
+  background: #F1FAF5;
+}
+
+.seo-vs-win .seo-vs-who span {
+  background: #DDF1E6;
+  color: #1F6A48;
+}
+
+.seo-vs-win .seo-vs-total {
+  color: #1C7A4F;
+}
+
+.seo-vs-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* 계산 공식 */
+.seo-formula {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
   padding: 14px;
   list-style: none;
   border: 1px solid var(--line);
@@ -1453,16 +1607,16 @@ input:disabled { opacity: .55; }
 .seo-formula li {
   position: relative;
   padding-left: 12px;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: #465C6E;
+  font-size: 13px;
+  line-height: 1.58;
+  color: #3C5163;
 }
 
 .seo-formula li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 7px;
+  top: 8px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
@@ -1473,21 +1627,30 @@ input:disabled { opacity: .55; }
 
 .seo-block .seo-note {
   margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--muted);
 }
 
+.seo-notes {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+}
+
+.seo-notes .seo-note { margin: 0; }
+
+/* 비교표: 최대 3열 */
 .seo-table {
   width: 100%;
   margin-top: 4px;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 .seo-table th,
 .seo-table td {
-  padding: 8px 5px;
+  padding: 9px 5px;
   text-align: right;
   white-space: nowrap;
   border-top: 1px solid #E7EEF4;
@@ -1495,10 +1658,10 @@ input:disabled { opacity: .55; }
 }
 
 .seo-table thead th {
-  padding: 8px 5px;
+  padding: 9px 5px;
   background: #F1F6FA;
   border-top: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--muted);
@@ -1528,20 +1691,49 @@ input:disabled { opacity: .55; }
 
 @media (max-width: 420px) {
   .seo-table th,
-  .seo-table td { padding: 7px 3px; font-size: 11px; }
-  .seo-table thead th { font-size: 10.5px; }
+  .seo-table td { padding: 8px 3px; font-size: 12.5px; }
+  .seo-table thead th { font-size: 11.5px; }
   .seo-table tbody th,
-  .seo-table td:last-child { padding-left: 6px; }
+  .seo-table td:first-child { padding-left: 6px; }
   .seo-table td:last-child { padding-right: 6px; }
+}
+
+/* 중간 차령 접기 */
+.seo-more {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #FAFCFE;
+}
+
+.seo-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--steel-dark);
+  cursor: pointer;
+}
+
+.seo-more summary::-webkit-details-marker { display: none; }
+.seo-more summary::after { content: "＋"; font-size: 14px; color: var(--steel); }
+.seo-more[open] summary::after { content: "－"; }
+
+.seo-more .seo-table {
+  width: calc(100% - 20px);
+  margin: 0 10px 10px;
 }
 
 .seo-faq { margin: 0; }
 
 .seo-faq dt {
-  margin: 16px 0 5px;
-  font-size: 14px;
+  margin: 18px 0 6px;
+  font-size: 14.5px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
@@ -1559,9 +1751,13 @@ input:disabled { opacity: .55; }
   padding: 0 0 4px 12px;
   border-left: 2px solid #D6E4EF;
   font-size: 13.5px;
-  line-height: 1.72;
+  line-height: 1.62;
   color: #3C5163;
 }
+
+/* 한 문장 = 한 줄 (HTML 안의 공백은 그대로 두어 JSON-LD 문구와 텍스트가 일치) */
+.seo-faq-line { display: block; }
+.seo-faq-line + .seo-faq-line { margin-top: 3px; }
 
 .seo-links {
   display: grid;
@@ -1577,9 +1773,15 @@ input:disabled { opacity: .55; }
 .seo-links a:hover { color: var(--steel-deep); }
 
 @media (min-width: 860px) {
-  .seo-block p,
-  .seo-faq dd { font-size: 14px; }
+  .seo-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seo-vs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .seo-block { margin-top: 34px; padding-top: 28px; }
+  .seo-block .seo-lines p { font-size: 15px; }
+  .seo-stat-num { font-size: 30px; }
+  .seo-vs-total { font-size: 19px; }
+  .seo-faq dt { font-size: 15.5px; }
+  .seo-faq dd { font-size: 14.5px; }
   .seo-table th,
-  .seo-table td { padding: 9px 8px; font-size: 13px; }
-  .seo-table thead th { font-size: 12px; }
+  .seo-table td { padding: 10px 10px; font-size: 14px; }
+  .seo-table thead th { font-size: 12.5px; }
 }
