@@ -16,7 +16,7 @@ web-tools/car-tax-calc/
 ├── style.css               ← 1탄과 같은 스틸블루 #5B89A8 · 테두리 #E5EAF0 · 화이트 카드, 모바일 390px 우선
 ├── app.js                  ← 계산 로직(순수 함수) + UI 바인딩. 상단 STANDARDS 상수만 고치면 해마다 갱신
 ├── tests/unit.test.js      ← Node 단위 테스트 51건 (외부 의존성 0)
-├── tests/run_tests.py      ← Playwright UI·레이아웃 테스트 45건 + 스크린샷 재생성
+├── tests/run_tests.py      ← Playwright UI·레이아웃 테스트 51건 + 스크린샷 재생성
 ├── screenshots/            ← 모바일 390px(첫 화면·두 탭·요소 카드) / 데스크톱 1280px(두 탭)
 └── README.md
 ```
@@ -37,12 +37,12 @@ PLAYWRIGHT_BROWSERS_PATH=/workspace/.pw_browsers \
 python3 tests/run_tests.py
 ```
 
-최근 실행 결과: **Node 단위 테스트 51개 통과 / 0개 실패**, **Playwright UI 50개 통과 / 0개 실패**,
+최근 실행 결과: **Node 단위 테스트 51개 통과 / 0개 실패**, **Playwright UI 51개 통과 / 0개 실패**,
 콘솔 오류 0건, 페이지 오류 0건, 모바일 390px·데스크톱 1280px 가로 넘침 0건.
 
 ## SEO 본문 섹션 (`#guide`, 2026-12-30 추가 · 초보용 가독성 최적화)
 
-계산기(탭 2개) 아래·쿠팡 파트너스 다이나믹 배너 아래에 검색 유입용 고정 본문 `article.seo-guide`를 둔다(본문 약 2,300자, 표·출처 제외). 초보자가 3초 만에 읽히도록 구성했다.
+계산기(탭 2개) 바로 아래에 쿠팡 파트너스 다이나믹 배너(대가성 고지 문구 포함)를 두고, 그 아래에 검색 유입용 고정 본문 `article.seo-guide`를 둔다(본문 약 2,300자, 표·출처 제외). 초보자가 3초 만에 읽히도록 구성했다.
 - 맨 위 **3초 요약 큰 숫자 3개**(`.seo-summary`): 2,000cc·차령 6년 1월 연납 19,050원 절약 / 전기차 취득세 감면 90만 원(2026년 12월 31일 의결·공포 · 2027년 1월 1일 시행 확정) / 전기차 자동차세 130,000원.
 - **A씨 vs B씨 비교**(`.seo-vs`): ① 자동차세 연납 안 함(416,000원) vs 1월 연납(396,950원, 19,050원 아낌) ② 3,000만 원 가솔린차(1,909,090원) vs 전기차(1,009,090원, 90만 원 감면 시).
 - 계산 공식은 **한 문장 = 한 줄**(`.seo-lines`)로 쪼개고, 표는 **3열**로 단순화 — 배기량 표 4행(1,000/1,600/2,000/2,500cc · `1년 자동차세 | 1월 연납하면`: 83,200→79,390원 / 232,960→222,300원 / 416,000→396,950원 / 520,000→496,190원), 차령 표는 핵심 5구간(2년 이하·3·6·9·12년 이상)만 보이고 나머지 6구간(4·5·7·8·10·11년)은 `<details class="seo-more">`로 접는다(2,000cc 기준).
@@ -149,7 +149,7 @@ A = 배기량 × cc당 세액 (또는 전기차 100,000원)
 - 모바일 390px: 슬라이더+숫자 입력 동기화, 빠른 선택 칩, 하단 고정 「결과 보기」 미니바(결과 카드가 화면에 들어오면 자동으로 숨음).
 - 안내 슬롯: 결과 카드 하단 `.guide-slot`(담백한 「참고 안내」 블록) + 그 안에 주석 처리된 제휴 배너 자리 — 다이렉트 자동차보험 비교·중고차 시세 제휴가 승인되면 그 주석만 풀면 된다(쿠팡 다이나믹 배너 `.partner-banner`와는 별개).
 - 광고 슬롯: 각 결과 카드 안에 **주석 처리된** `.ad-slot` + `adsbygoogle` 블록 2곳. 애드센스 승인 후 주석을 풀고 `data-ad-client`·`data-ad-slot`만 채우면 된다(지금은 빈 박스도 보이지 않음).
-- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`휴대용 타이어 공기압 주입기 살펴보기 →`, `https://link.coupang.com/a/jOMiI7FHae`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 2개 공용으로 결과 섹션 하단 `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다.
+- 쿠팡 파트너스: 페이지 상단(첫 화면)에 대가성 고지 문구(`이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 `.partner-disclosure`로 고정 노출하고, 각 결과 카드 아래 `.partner-card` 문장형 추천 1개(`휴대용 타이어 공기압 주입기 살펴보기 →`, `https://link.coupang.com/a/jOMiI7FHae`, `target="_blank" rel="sponsored noopener"` — 쿠팡 Akamai Referer 차단 완화를 위해 noreferrer 제거). 탭 2개 공용으로 **계산기 패널(활성 탭 결과) 바로 아래·`#guide` SEO 본문 위** `.partner-banner-card`에 쿠팡 파트너스 다이나믹 배너(고객 관심 기반 추천, `id=1072991`, `trackingCode=AF3423654`, 320×140 carousel, `PartnersCoupang.G`)를 스크립트 1회만 실행해 가운데 정렬로 붙였다(2027-01-01 점검에서 이미 결과 아래·`#guide` 위 자리였음을 확인, 배너 바로 아래 `.partner-banner-note` 대가성 고지 문구를 새로 붙임).
 - SEO: `title`, `description`, `keywords`, `og:*`, `twitter:*`, JSON-LD(`WebApplication`, 무료), 파비콘(SVG data URI).
   - `og:url`·`canonical`은 라이브 주소(`https://a01049912497-crypto.github.io/car-tax-calc/`)로 활성화했다. `og:image`는 1200×630 커버를 올린 뒤 넣는다.
   - Google·Naver 소유권 확인 메타 태그, `robots.txt`, `sitemap.xml`(lastmod 2026-12-29) 포함.
